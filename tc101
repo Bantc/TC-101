@@ -1,0 +1,86 @@
+#-------------------------------#
+# TC-100 Conky Theme------------#
+# Hi-Teck Clean Conky Theme-----#
+# by luizfnunes-----------------#
+# http://github.com/luizfnunes -#
+# ------------------------------#
+# Configuration
+alignment = none,
+border_width = 0,
+cpu_avg_samples = 2,
+default_color = 'white',
+double_buffer = true,
+draw_borders = false,
+draw_graph_borders = false,
+draw_outline = false,
+draw_shades = false,
+extra_newline = false,
+-- short_units = true,
+font = 'Raptor:size=12',
+gap_x = 3450,
+gap_y = -1440,
+minimum_height = 563,
+minimum_width = 700,
+net_avg_samples = 2,
+no_buffers = true,
+out_to_console = false,
+out_to_ncurses = false,
+out_to_stderr = false,
+out_to_wayland = false,
+out_to_x = true,
+own_window = true,
+own_window_type = 'normal',
+own_window_transparent = true,
+own_window_argb_visual = true,
+own_window_argb_value = 0,
+own_window_hints = 'undecorated,sticky,below,skip_taskbar,skip_pager',
+show_graph_range = false,
+show_graph_scale = false,
+stippled_borders = 0,
+update_interval = 1.0,
+uppercase = false,
+use_spacer = 'none',
+use_xft = true,
+#Widgets
+TEXT
+#Background
+${image ~/.conky/TC-100/images/background_v5.png -p 0,0}
+#CPU
+${goto 335}${voffset 90}${cpugraph 30,200 -l}${image ~/.face -p 40,90 -s 45x45}${voffset -10}${offset -435}USER: ${startcase ${user_names}}${voffset 25}${offset -85}UPTIME: ${uptime}${alignr 134}${if_match $cpu >= 10}${offset 10}${else}${offset 4}${endif}${voffset -30}${cpu}%
+${goto 335}${voffset 10}CPU USAGE: ${cpubar 10,104}
+#Information
+${goto 60}GPU USAGE: ${nvidiabar 10,80 gpuutil 0}${offset 10}${nvidia gpuutil 0}% ${alignc -40}CPU TEMP: ${offset 10}${hwmon 2 temp 1} C
+${goto 60}GPU VRAM: ${offset 10}${nvidiabar 10,80 memused 0}${offset 10}${nvidia memutil 0}%
+${goto 60}GPU TEMP: ${offset 10}${nvidia gputemp 0} C
+#Memory Graph
+${alignr 85}${voffset 8}${memgraph 30,120}
+${alignc 40}${sysname}${alignr 85}${offset 10}MEMORY: ${membar 10, 95}
+${alignc 100}${kernel}${alignc -250}${mem}/${memmax}
+#IO Disk Graphs
+${goto 65}${voffset 15}${diskiograph_read 30,100 -l}${goto 175}${diskiograph_write 30,100 -l}
+${goto 65}${voffset 5}DISK READ${goto 175}DISK WRITE
+${goto 65}${diskio_read}${goto 175}${diskio_write}
+#Processes and Threads Information
+${voffset 58}${goto 175}PROCESSES
+${goto 175}${running_processes}
+${goto 175}THREADS
+${goto 175}${running_threads}
+#Filesystem Usage
+${voffset -170}
+${alignr 155}${fs_bar 10,140}
+${alignr 155}${offset 5}FILESYSTEM ${fs_size /}
+${voffset -90}
+${goto 580}USED ${fs_used}
+${goto 580}${fs_bar 10,100}
+${voffset 10}
+${goto 580}FREE ${fs_free}
+${goto 580}${fs_bar_free 10,100}
+#Network Graphs
+${voffset 20}
+${goto 375}${upspeedgraph lo 30,100}
+${goto 375}UPLOAD ${upspeed lo}
+${voffset -78}
+${goto 495}${downspeedgraph lo 30,100}
+${goto 495}DOWNLOAD ${downspeed lo}
+${voffset 5}
+${goto 380}${time %T}${offset -300}${top name 1}${goto 495}${time %A, %d.%m.%Y}
